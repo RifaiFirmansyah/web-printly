@@ -1,0 +1,58 @@
+/* FONT IMPORTS — MUST BE AT THE VERY TOP */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&display=swap');
+
+/* Tailwind v4 */
+@import "tailwindcss";
+
+/* Custom theme config (Tailwind v4 uses CSS-first config) */
+@theme {
+  --color-brand-50: #fff0f3;
+  --color-brand-100: #ffe3e7;
+  --color-brand-200: #ffcbd3;
+  --color-brand-300: #ffa1ac;
+  --color-brand-400: #ff9a9e;
+  --color-brand-500: #f85a6b;
+  --color-brand-600: #e4344b;
+  --color-brand-700: #bf2237;
+  --color-brand-800: #a02033;
+  --color-brand-900: #861f2f;
+
+  --color-surface: #ffffff;
+  --color-background: #fcfafb;
+
+  --font-family-sans: 'Nunito', sans-serif;
+
+  --shadow-soft: 0 10px 40px -10px rgba(255, 154, 158, 0.15);
+  --shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.03);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background, #fcfafb);
+    color: theme(colors.slate.800);
+    -webkit-font-smoothing: antialiased;
+    font-family: 'Nunito', sans-serif;
+  }
+  ::selection {
+    background-color: var(--color-brand-200);
+    color: var(--color-brand-900);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-image: linear-gradient(to right, #ff9a9e, #fecfef);
+  }
+  .bg-gradient-brand {
+    background-image: linear-gradient(to right, #ff9a9e, #fecfef);
+  }
+  .shadow-soft {
+    box-shadow: 0 10px 40px -10px rgba(255, 154, 158, 0.15);
+  }
+  .shadow-card {
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.03);
+  }
+}
